@@ -399,19 +399,181 @@
       font-size: 14px;
     }
 
-    @media (max-width:720px) {
+    @media (max-width:700px) {
+      body {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      .wrap {
+        padding: 0 14px 60px;
+      }
+
+      .hero {
+        padding: 26px 0 22px;
+      }
+
+      .hero-inner {
+        padding: 0 14px;
+        gap: 14px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .hero p {
+        font-size: 13.5px;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        margin-bottom: 6px;
+      }
+
+      .pass-note {
+        white-space: normal;
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+
       .stats {
         grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .stat-card {
+        padding: 12px 14px;
+      }
+
+      .stat-value {
+        font-size: 21px;
+      }
+
+      .toolbar {
+        margin-bottom: 12px;
+      }
+
+      .search-box {
+        max-width: none;
+      }
+
+      .updated-note {
+        width: 100%;
+        order: 2;
+      }
+
+      thead {
+        display: none;
+      }
+
+      table,
+      tbody {
+        display: block;
+        width: 100%;
+      }
+
+      tr.student-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+        padding: 13px 14px;
+      }
+
+      tr.student-row td {
+        display: none;
+        padding: 0;
+        vertical-align: baseline;
+      }
+
+      td.name-cell {
+        display: block;
+        flex: 1 1 100%;
+        order: 1;
+      }
+
+      td.total {
+        display: flex;
+        align-items: baseline;
+        gap: 3px;
+        order: 2;
+      }
+
+      td.pct-cell {
+        display: block;
+        order: 3;
+      }
+
+      td.estado-cell {
+        display: block;
+        order: 4;
+        margin-left: auto;
+      }
+
+      td.cat-cell {
+        display: none;
+      }
+
+      .name-cell .name {
+        font-size: 14px;
+      }
+
+      td.total .frac-total {
+        font-size: 14px;
+      }
+
+      td.total .frac,
+      .pct-cell .frac {
+        font-size: 11px;
+      }
+
+      .pct-cell .pct {
+        font-size: 13px;
+      }
+
+      .stamp {
+        font-size: 10px;
+        padding: 4px 9px;
+      }
+
+      tr.detail-row {
+        display: block;
+      }
+
+      tr.detail-row td {
+        display: block;
+      }
+
+      .detail-inner {
+        padding: 14px 16px 18px;
+      }
+
+      .act-row {
+        flex-wrap: wrap;
+        gap: 4px 10px;
       }
 
       .act-name {
-        flex: 0 0 130px;
+        flex: 1 1 100%;
+        font-size: 12px;
+        order: 1;
+      }
+
+      .act-bar-wrap {
+        flex: 1 1 auto;
+        order: 2;
+      }
+
+      .act-score {
+        flex: 0 0 auto;
+        order: 3;
         font-size: 12px;
       }
 
-      thead th:nth-child(3),
-      thead th:nth-child(4) {
-        display: none;
+      .cat-title {
+        font-size: 11.5px;
       }
     }
   </style>
@@ -515,6 +677,16 @@
     </div>`;
         return;
       }
+      if (window.location.protocol === 'file:') {
+        wrap.innerHTML = `<div class="error-box">
+      Esta página se abrió directamente desde tu computadora (doble clic), y los navegadores
+      bloquean las conexiones a internet en ese modo. Esto es normal y no es un error del código.<br><br>
+      Para verla funcionando: súbela a GitHub Pages (así la verán tus estudiantes), o pruébala
+      localmente corriendo un servidor simple (por ejemplo <code>python -m http.server</code> en
+      esta carpeta) y abriendo <code>http://localhost:8000</code> en vez de hacer doble clic al archivo.
+    </div>`;
+        return;
+      }
       try {
         const res = await fetch(CSV_URL);
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -592,10 +764,10 @@
         <span class="name">${esc(s.nombre)}</span>
         <div class="carnet">${esc(s.carnet)}</div>
       </td>
-      ${CATEGORIES.map(c => `<td class="num"><span>${fmt(catScore(s, c.key))}</span> <span class="frac">/ ${fmt(c.max)}</span></td>`).join('')}
+      ${CATEGORIES.map(c => `<td class="num cat-cell"><span>${fmt(catScore(s, c.key))}</span> <span class="frac">/ ${fmt(c.max)}</span></td>`).join('')}
       <td class="num total"><span class="frac-total">${fmt(total)}</span> <span class="frac">/ ${TOTAL_MAX}</span></td>
-      <td class="num"><span class="pct">${pct}%</span></td>
-      <td class="num"><span class="stamp ${passed ? 'pass' : 'fail'}">${passed ? 'Aprobado' : 'Sin aprobar'}</span></td>
+      <td class="num pct-cell"><span class="pct">${pct}%</span></td>
+      <td class="num estado-cell"><span class="stamp ${passed ? 'pass' : 'fail'}">${passed ? 'Aprobado' : 'Sin aprobar'}</span></td>
     </tr>`;
         if (open) {
           rows += `<tr class="detail-row"><td colspan="${CATEGORIES.length + 4}">
