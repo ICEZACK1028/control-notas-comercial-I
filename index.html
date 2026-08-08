@@ -445,7 +445,7 @@
     </div>
 
     <p class="foot-note">Esta página es de solo lectura. Las notas se editan y se actualizan desde la hoja de cálculo
-      del catedrático.</p>
+      del tutor.</p>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -510,7 +510,7 @@
       const wrap = document.getElementById('ledgerWrap');
       if (!CSV_URL || CSV_URL.indexOf('PEGA_AQUI') === 0) {
         wrap.innerHTML = `<div class="error-box">
-      Todavía no se configuró la fuente de datos. El catedrático debe publicar la Google Sheet
+      Todavía no se configuró la fuente de datos. El tutor debe publicar la Google Sheet
       y pegar el link en la variable <code>CSV_URL</code> de esta página.
     </div>`;
         return;
@@ -575,7 +575,7 @@
     function renderTable() {
       const wrap = document.getElementById('ledgerWrap');
       if (students.length === 0) {
-        wrap.innerHTML = `<div class="empty"><h3>Todavía no hay estudiantes</h3><p>El catedrático aún no ha publicado el listado del curso.</p></div>`;
+        wrap.innerHTML = `<div class="empty"><h3>Todavía no hay estudiantes</h3><p>El tutor aún no ha publicado el listado del curso.</p></div>`;
         return;
       }
       const list = filteredSortedStudents();
