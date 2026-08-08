@@ -595,7 +595,7 @@
       ${CATEGORIES.map(c => `<td class="num"><span>${fmt(catScore(s, c.key))}</span> <span class="frac">/ ${fmt(c.max)}</span></td>`).join('')}
       <td class="num total"><span class="frac-total">${fmt(total)}</span> <span class="frac">/ ${TOTAL_MAX}</span></td>
       <td class="num"><span class="pct">${pct}%</span></td>
-      <td class="num"><span class="stamp ${passed ? 'pass' : 'fail'}">${passed ? 'Aprobado' : 'Pendiente'}</span></td>
+      <td class="num"><span class="stamp ${passed ? 'pass' : 'fail'}">${passed ? 'Aprobado' : 'Sin aprobar'}</span></td>
     </tr>`;
         if (open) {
           rows += `<tr class="detail-row"><td colspan="${CATEGORIES.length + 4}">
